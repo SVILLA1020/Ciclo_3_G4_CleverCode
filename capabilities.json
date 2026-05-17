@@ -1,0 +1,98 @@
+{
+  "privileges": [
+    {
+      "name": "WebAccess",
+      "essential": true,
+      "parameters": [
+        "https://api.openai.com",
+        "https://*.openai.azure.com",
+        "https://generativelanguage.googleapis.com"
+      ]
+    }
+  ],
+  "dataRoles": [
+    {
+      "name": "category",
+      "kind": "Grouping",
+      "displayName": "Category"
+    },
+    {
+      "name": "measure",
+      "kind": "Measure",
+      "displayName": "Measure"
+    }
+  ],
+  "objects": {
+    "aiSettings": {
+      "displayName": "AI Settings",
+      "properties": {
+        "apiKey": {
+          "displayName": "API Key",
+          "description": "API key for OpenAI/Azure/Gemini",
+          "type": {
+            "text": true
+          }
+        },
+        "endpoint": {
+          "displayName": "Endpoint",
+          "description": "REST endpoint URL",
+          "type": {
+            "text": true
+          }
+        },
+        "modelId": {
+          "displayName": "Model ID",
+          "description": "Model or deployment identifier",
+          "type": {
+            "text": true
+          }
+        },
+        "provider": {
+          "displayName": "Provider",
+          "type": {
+            "enumeration": [
+              {
+                "value": "openai",
+                "displayName": "OpenAI"
+              },
+              {
+                "value": "azure",
+                "displayName": "Azure OpenAI"
+              },
+              {
+                "value": "gemini",
+                "displayName": "Gemini"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "dataViewMappings": [
+    {
+      "categorical": {
+        "categories": {
+          "for": {
+            "in": "category"
+          },
+          "dataReductionAlgorithm": {
+            "top": {
+              "count": 1000
+            }
+          }
+        },
+        "values": {
+          "select": [
+            {
+              "bind": {
+                "to": "measure"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "supportsHighlight": false
+}
